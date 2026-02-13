@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ANESH SOLANKI</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .chat {
+            width: 400px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .header {
+            background: #6c5ce7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .messages {
+            height: 300px;
+            overflow-y: scroll;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .msg {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .bot {
+            background: white;
+            text-align: left;
+        }
+        .user {
+            background: #6c5ce7;
+            color: white;
+            text-align: right;
+        }
+        .input {
+            display: flex;
+            padding: 15px;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat">
+        <div class="header">
+            <h2>ANESH SOLANKI</h2>
+            <p>AI Assistant</p>
+        </div>
+        <div class="messages" id="chat">
+            <div class="msg bot">Hi! I'm ANESH SOLANKI 👋</div>
+        </div>
+        <div class="input">
+            <input type="text" id="msg" placeholder="Type here...">
+            <button onclick="send()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function send() {
+            var input = document.getElementById('msg');
+            var text = input.value;
+            if (!text) return;
+            
+            var chat = document.getElementById('chat');
+            chat.innerHTML += '<div class="msg user">' + text + '</div>';
+            input.value = '';
+            
+            setTimeout(function() {
+                var reply = getReply(text);
+                chat.innerHTML += '<div class="msg bot">' + reply + '</div>';
+                chat.scrollTop = chat.scrollHeight;
+            }, 500);
+        }
+        
+        function getReply(text) {
+            text = text.toLowerCase();
+            if (text.includes('hi') || text.includes('hello')) return 'Hello! How can I help?';
+            if (text.includes('name')) return 'I am ANESH SOLANKI!';
+            if (text.includes('how are you')) return 'I am great! Thanks!';
+            if (text.includes('bye')) return 'Goodbye! See you soon!';
+            return 'Interesting! Tell me more.';
+        }
+        
+        document.getElementById('msg').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') send();
+        });
+    </script>
+</body>
+</html>
